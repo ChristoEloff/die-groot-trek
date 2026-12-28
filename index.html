@@ -28,8 +28,7 @@
         <a href="#checklist">Checklist</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="btn btn-outline btn-sm" id="admin-btn" hidden>Manage Gallery</button>
-        <button type="button" class="btn btn-outline btn-sm" id="print-btn">Print / PDF</button>
+        <button type="button" class="btn btn-primary btn-sm" id="view-all-gallery-btn">📸 View All</button>
       </div>
     </div>
   </header>
@@ -135,6 +134,7 @@
             </p>
           </div>
           <div class="itinerary-controls">
+            <button type="button" class="btn btn-gallery btn-sm" data-gallery-day="all">📸 View All Gallery</button>
             <button type="button" class="btn btn-outline btn-sm" id="toggle-all-days" aria-expanded="false">
               <span class="label-expand">Expand All Days</span>
               <span class="label-collapse">Collapse All Days</span>
@@ -681,31 +681,33 @@
     </div>
   </footer>
 
-  <!-- Day Gallery Viewer Modal -->
+  <!-- Sleek Immersive Gallery Viewer Modal -->
   <dialog id="gallery-modal" class="app-dialog gallery-dialog" closedby="any" aria-labelledby="gallery-modal-title">
-    <div class="dialog-header">
-      <div>
-        <h3 id="gallery-modal-title">Day Gallery</h3>
-        <span class="dialog-counter" id="gallery-counter">1 / 2</span>
+    <div class="gallery-topbar">
+      <div class="gallery-title-wrap">
+        <h3 id="gallery-modal-title">Trip Gallery</h3>
+        <span class="gallery-pill" id="gallery-counter">1 / 16</span>
       </div>
-      <div class="dialog-header-actions">
-        <button type="button" class="btn btn-outline btn-sm" id="gallery-edit-btn" hidden>Edit Photos</button>
-        <form method="dialog">
-          <button type="submit" class="lightbox-close">Close</button>
-        </form>
-      </div>
+      <form method="dialog">
+        <button type="submit" class="gallery-close-icon" aria-label="Close gallery">✕</button>
+      </form>
     </div>
 
     <div class="gallery-stage">
       <button type="button" class="stage-nav stage-prev" id="gallery-prev" aria-label="Previous photo">‹</button>
       <figure class="stage-figure">
         <img id="gallery-main-img" src="" alt="">
-        <figcaption id="gallery-main-caption"></figcaption>
       </figure>
       <button type="button" class="stage-nav stage-next" id="gallery-next" aria-label="Next photo">›</button>
     </div>
 
-    <div class="gallery-thumbs" id="gallery-thumbs" aria-label="Photo thumbnails"></div>
+    <div class="gallery-footer">
+      <div class="gallery-caption-bar">
+        <span class="gallery-day-tag" id="gallery-day-tag" hidden>Day 1</span>
+        <p id="gallery-main-caption"></p>
+      </div>
+      <div class="gallery-thumbs" id="gallery-thumbs" aria-label="Photo thumbnails"></div>
+    </div>
   </dialog>
 
   <!-- Admin Login & URL Gallery Manager Modal -->

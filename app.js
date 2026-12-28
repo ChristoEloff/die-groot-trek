@@ -173,25 +173,28 @@
     // Ignore storage errors in private/restricted browsing contexts
   }
 
-  // 5. Print / Save PDF button (expands all days before printing)
-  const printBtn = document.getElementById('print-btn');
-  printBtn.addEventListener('click', () => {
-    dayCards.forEach((card) => {
-      card.hidden = false;
-      card.open = true;
-    });
-    window.print();
-  });
+  // 5. Gallery & Admin Elements (Print button removed for cleaner header)
 
   // 6. Day Gallery Viewer & Admin URL Manager (Cloudflare KV + localStorage fallback)
+  const DAY_SHORT_LABELS = {
+    day1: 'Day 1',
+    day2: 'Day 2',
+    day3: 'Day 3',
+    day4: 'Day 4',
+    day5: 'Day 5',
+    day6: 'Day 6',
+    day7: 'Day 7'
+  };
+
   const DAY_TITLES = {
-    day1: "Day 1 — Arrival, Bikini Beach & Welcome Braai",
-    day2: "Day 2 — Blaauwklippen Market, Spier & Peter Falke",
-    day3: "Day 3 — Table Mountain, Waterfront & Aquarium",
-    day4: "Day 4 — Vergelegen, Morgenster & Lourensford",
-    day5: "Day 5 — Simon's Town Submarine & Cape Point",
-    day6: "Day 6 — Clarence Drive, Penguins & Harold Porter",
-    day7: "Day 7 — Hout Bay Seals & Chapman's Peak"
+    all: 'All Trip Photos — Die Groot Trek',
+    day1: "Day 1 — Gordon's Bay & Braai",
+    day2: 'Day 2 — Stellenbosch Winelands',
+    day3: 'Day 3 — Table Mountain & Waterfront',
+    day4: 'Day 4 — Helderberg Estates',
+    day5: "Day 5 — Simon's Town & Cape Point",
+    day6: 'Day 6 — Kogel Bay & Penguins',
+    day7: "Day 7 — Hout Bay & Chapman's Peak"
   };
 
   const DEFAULT_GALLERIES = {
@@ -288,23 +291,37 @@
   const galleryCounter = document.getElementById('gallery-counter');
   const galleryMainImg = document.getElementById('gallery-main-img');
   const galleryMainCaption = document.getElementById('gallery-main-caption');
+  const galleryDayTag = document.getElementById('gallery-day-tag');
   const galleryThumbs = document.getElementById('gallery-thumbs');
   const galleryPrev = document.getElementById('gallery-prev');
   const galleryNext = document.getElementById('gallery-next');
-  const galleryEditBtn = document.getElementById('gallery-edit-btn');
+  const viewAllGalleryBtn = document.getElementById('view-all-gallery-btn');
 
   attachLightDismissFallback(galleryModal);
 
+  function getGalleryItems(dayKey) {
+    if (dayKey === 'all') {
+      const combined = [];
+      ['day1', 'day2', 'day3', 'day4', 'day5', 'day6', 'day7'].forEach((d) => {
+        (galleries[d] || []).forEach((item) => {
+          combined.push({ ...item, dayLabel: DAY_SHORT_LABELS[d] });
+        });
+      });
+      return combined;
+    }
+    return (galleries[dayKey] || []).map((item) => ({ ...item, dayLabel: '' }));
+  }
+
   function renderGalleryModal() {
-    const items = galleries[activeGalleryDay] || [];
-    galleryTitle.textContent = DAY_TITLES[activeGalleryDay] || 'Day Gallery';
-    galleryEditBtn.hidden = !adminAuthHeader;
+    const items = getGalleryItems(activeGalleryDay);
+    galleryTitle.textContent = DAY_TITLES[activeGalleryDay] || 'Trip Gallery';
 
     if (items.length === 0) {
-      galleryCounter.textContent = '0 photos';
+      galleryCounter.textContent = '0 / 0';
       galleryMainImg.src = '';
       galleryMainImg.alt = 'No photos added yet';
-      galleryMainCaption.textContent = 'No photos for this day yet. Sign in as Admin to add image URLs.';
+      galleryDayTag.hidden = true;
+      galleryMainCaption.textContent = 'No photos added yet.';
       galleryPrev.hidden = true;
       galleryNext.hidden = true;
       galleryThumbs.innerHTML = '';
@@ -321,7 +338,15 @@
     galleryMainImg.src = current.url;
     galleryMainImg.alt = current.caption || 'Cape trip photo';
     galleryMainImg.classList.add('is-switching');
+
+    if (current.dayLabel) {
+      galleryDayTag.textContent = current.dayLabel;
+      galleryDayTag.hidden = false;
+    } else {
+      galleryDayTag.hidden = true;
+    }
     galleryMainCaption.textContent = current.caption || '';
+
     galleryPrev.hidden = items.length <= 1;
     galleryNext.hidden = items.length <= 1;
 
@@ -340,6 +365,20 @@
         renderGalleryModal();
       });
       galleryThumbs.appendChild(btn);
+    });
+
+    const activeThumb = galleryThumbs.querySelector('.gallery-thumb.is-active');
+    if (activeThumb) {
+      activeThumb.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    }
+  }
+
+  if (viewAllGalleryBtn) {
+    viewAllGalleryBtn.addEventListener('click', () => {
+      activeGalleryDay = 'all';
+      activePhotoIndex = 0;
+      renderGalleryModal();
+      galleryModal.showModal();
     });
   }
 
@@ -401,8 +440,7 @@
     );
   }
 
-  // Admin Login & URL Manager Modal
-  const adminBtn = document.getElementById('admin-btn');
+  // Admin Login & URL Manager Modal (accessed via /admin)
   const adminModal = document.getElementById('admin-modal');
   const adminLoginForm = document.getElementById('admin-login-form');
   const adminUserInput = document.getElementById('admin-username');
@@ -423,8 +461,6 @@
 
   function syncAdminUI() {
     const loggedIn = Boolean(adminAuthHeader);
-    adminBtn.hidden = !loggedIn;
-    adminBtn.textContent = 'Manage Gallery';
     adminLoginForm.hidden = loggedIn;
     adminManager.hidden = !loggedIn;
     if (loggedIn) renderAdminPhotoList();
@@ -491,21 +527,6 @@
       adminPhotoList.appendChild(row);
     });
   }
-
-  adminBtn.addEventListener('click', () => {
-    adminLoginError.hidden = true;
-    adminStatus.textContent = '';
-    syncAdminUI();
-    adminModal.showModal();
-  });
-
-  galleryEditBtn.addEventListener('click', () => {
-    galleryModal.close();
-    adminDaySelect.value = activeGalleryDay;
-    adminStatus.textContent = '';
-    syncAdminUI();
-    adminModal.showModal();
-  });
 
   adminLoginForm.addEventListener('submit', async (event) => {
     event.preventDefault();
