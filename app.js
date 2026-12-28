@@ -89,6 +89,9 @@
     const pluralLabel = people === 1 ? `1 ${profile.label}` : `${people} × ${profile.label}`;
     resKicker.textContent = `Recommended Total Spending Cash (${pluralLabel})`;
     resGrandTotal.textContent = formatZar(grandTotal);
+    resGrandTotal.classList.remove('is-popping');
+    void resGrandTotal.offsetWidth;
+    resGrandTotal.classList.add('is-popping');
     resDailyAvg.textContent = `Average ~${formatZar(dailyAvg)} / day`;
 
     resActivities.textContent = formatZar(activitiesPerPerson * people);
@@ -313,8 +316,11 @@
 
     const current = items[activePhotoIndex];
     galleryCounter.textContent = `${activePhotoIndex + 1} / ${items.length}`;
+    galleryMainImg.classList.remove('is-switching');
+    void galleryMainImg.offsetWidth;
     galleryMainImg.src = current.url;
     galleryMainImg.alt = current.caption || 'Cape trip photo';
+    galleryMainImg.classList.add('is-switching');
     galleryMainCaption.textContent = current.caption || '';
     galleryPrev.hidden = items.length <= 1;
     galleryNext.hidden = items.length <= 1;
@@ -417,7 +423,8 @@
 
   function syncAdminUI() {
     const loggedIn = Boolean(adminAuthHeader);
-    adminBtn.textContent = loggedIn ? 'Manage Gallery' : 'Admin';
+    adminBtn.hidden = !loggedIn;
+    adminBtn.textContent = 'Manage Gallery';
     adminLoginForm.hidden = loggedIn;
     adminManager.hidden = !loggedIn;
     if (loggedIn) renderAdminPhotoList();
@@ -596,4 +603,53 @@
   syncAdminUI();
   updateGalleryBadges();
   loadGalleries();
+
+  // Open Admin Modal automatically when visiting /admin (or #admin)
+  const isAdminRoute =
+    window.location.pathname.replace(/\/+$/, '').toLowerCase() === '/admin' ||
+    window.location.hash.toLowerCase() === '#admin';
+  if (isAdminRoute) {
+    adminLoginError.hidden = true;
+    adminStatus.textContent = '';
+    syncAdminUI();
+    adminModal.showModal();
+  }
+
+  // 7. Scroll-Reveal Animations & Scroll Progress Fallback
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const revealTargets = document.querySelectorAll(
+      '.section-header, .tip-card, .day-card, .calc-shell, .table-wrapper, .checklist-grid li'
+    );
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = `${Math.min((idx % 4) * 55, 165)}ms`;
+    });
+
+    const io = new IntersectionObserver(
+      (entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+    revealTargets.forEach((el) => io.observe(el));
+  }
+
+  if (!CSS.supports('animation-timeline', 'scroll(root)')) {
+    const progressEl = document.querySelector('.scroll-progress');
+    if (progressEl) {
+      const updateProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        progressEl.style.setProperty('--scroll-progress', String(ratio));
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+    }
+  }
 })();

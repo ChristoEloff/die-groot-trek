@@ -8,12 +8,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to itinerary</a>
 
   <header class="site-header">
+    <div class="scroll-progress" aria-hidden="true"></div>
     <div class="container header-inner">
       <a class="brand" href="#top">
         <span class="brand-mark" aria-hidden="true">⛰️</span>
@@ -27,7 +28,7 @@
         <a href="#checklist">Checklist</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="btn btn-outline btn-sm" id="admin-btn">Admin</button>
+        <button type="button" class="btn btn-outline btn-sm" id="admin-btn" hidden>Manage Gallery</button>
         <button type="button" class="btn btn-outline btn-sm" id="print-btn">Print / PDF</button>
       </div>
     </div>
@@ -41,7 +42,7 @@
           <p class="eyebrow">Pretoria ➔ Gordon's Bay • April 2028</p>
           <h1>Die Groot Trek</h1>
           <p class="hero-subtitle">
-            One unforgettable, affordable week exploring the very best of the Cape — penguins, mountains, winelands, submarines, seals, and proper family braais — planned for <strong>20 people</strong> from our Gordon's Bay base.
+            One unforgettable, affordable week exploring the best of the Cape — penguins, mountains, winelands, submarines, seals &amp; family braais.<span class="hide-mobile"> Planned for <strong>20 people</strong> from our Gordon's Bay base.</span>
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#itinerary">Explore the 7-Day Plan</a>
@@ -80,9 +81,10 @@
         <div class="section-header">
           <p class="section-tag">Good to Know</p>
           <h2>Essential Cape Tips for Our Trip</h2>
-          <p class="section-lead">
+          <p class="section-lead hide-mobile">
             A few quick tips to keep our week smooth, relaxed, and budget-friendly for the whole family.
           </p>
+          <p class="mobile-swipe-hint" aria-hidden="true">Swipe tips →</p>
         </div>
 
         <div class="tips-grid">
@@ -90,7 +92,7 @@
             <div class="tip-icon" aria-hidden="true">🧥</div>
             <h3>What to Pack for April</h3>
             <p>
-              April in the Cape is crisp and mild — pack comfortable walking shoes, a warm windbreaker for Table Mountain and the Hout Bay boat, swimwear, sunscreen, and a picnic blanket.
+              Crisp autumn weather — pack walking shoes, a warm windbreaker<span class="hide-mobile"> for Table Mountain and the Hout Bay boat</span>, swimwear, sunscreen &amp; a picnic blanket.
             </p>
           </article>
 
@@ -98,7 +100,7 @@
             <div class="tip-icon" aria-hidden="true">🪪</div>
             <h3>Carry Physical SA IDs!</h3>
             <p>
-              Cape Point charges <strong>R115</strong> for SA citizens vs <strong>R595</strong> international — that's <strong>R480 saved per person</strong> (R9,600 for 20!). SA Seniors (60+) also get Table Mountain Cableway for <strong>R130</strong> instead of R475, and April birthdays ride <strong>FREE</strong>!
+              Cape Point is <strong>R115</strong> with SA ID vs <strong>R595</strong> international. SA Seniors (60+) pay <strong>R130</strong> for Cableway<span class="hide-mobile"> instead of R475</span> &amp; April birthdays ride <strong>FREE</strong>!
             </p>
           </article>
 
@@ -106,15 +108,15 @@
             <div class="tip-icon" aria-hidden="true">💳</div>
             <h3>Card-Only Venues</h3>
             <p>
-              Cape Point, Vergelegen, and Harold Porter Botanical Garden are <strong>100% cashless</strong> (tap card only). Keep ~R1,000 in cash for market stalls, car guards, ice cream, and tips — keep the rest on your bank card.
+              Cape Point, Vergelegen &amp; Harold Porter are <strong>cashless</strong> (card only).<span class="hide-mobile"> Keep ~R1,000 in cash for market stalls, car guards, ice cream, and tips — keep the rest on your bank card.</span>
             </p>
           </article>
 
           <article class="tip-card tip-primary">
             <div class="tip-icon" aria-hidden="true">🚐</div>
-            <h3>Smart Pacing &amp; Weather Swap</h3>
+            <h3>Weather Swap Plan</h3>
             <p>
-              We placed <strong>Table Mountain early in the week (Day 3)</strong> so if the Southeaster wind closes the cableway, you can easily swap it with Day 4 (Somerset West) or Day 6 (Betty's Bay).
+              <strong>Table Mountain is early (Day 3)</strong> so if wind closes the cableway, we simply swap it with Day 4 or Day 6.
             </p>
           </article>
         </div>
@@ -128,7 +130,7 @@
           <div>
             <p class="section-tag">Day-by-Day Schedule</p>
             <h2>The 7-Day Cape Itinerary</h2>
-            <p class="section-lead">
+            <p class="section-lead hide-mobile">
               Every day includes realistic driving times from Gordon's Bay, time blocks, affordable places to eat for 20 people, and per-person estimates.
             </p>
           </div>
@@ -441,7 +443,7 @@
         <div class="section-header">
           <p class="section-tag">Personalise Your Numbers</p>
           <h2>Spending Cash &amp; Budget Calculator</h2>
-          <p class="section-lead">
+          <p class="section-lead hide-mobile">
             See exactly how much one person (or your whole household) needs to budget for the week — including SA Senior &amp; Kid discounts and an April 2028 inflation buffer.
           </p>
         </div>
@@ -533,7 +535,7 @@
         <div class="section-header">
           <p class="section-tag">At-a-Glance Breakdown</p>
           <h2>Per-Day Cost Estimate (1 Adult, SA Citizen)</h2>
-          <p class="section-lead">
+          <p class="section-lead hide-mobile">
             2026 baseline rates per person including <strong>all 3 meals a day</strong> (house groceries, eating out, coffee/treats &amp; braais). Add ~12% for April 2028 inflation plus ~R1,000 pocket money for a stress-free R6,200–R6,800 week.
           </p>
         </div>
@@ -636,7 +638,7 @@
         <div class="section-header">
           <p class="section-tag">Before You Hit the N1</p>
           <h2>Family Planning Checklist</h2>
-          <p class="section-lead">Tick these off as you organize the 20-person trip — your progress saves automatically in this browser.</p>
+          <p class="section-lead hide-mobile">Tick these off as you organize the 20-person trip — your progress saves automatically in this browser.</p>
         </div>
 
         <ul class="checklist-grid" id="trip-checklist">
@@ -766,6 +768,6 @@
     </div>
   </dialog>
 
-  <script src="app.js"></script>
+  <script src="/app.js"></script>
 </body>
 </html>
