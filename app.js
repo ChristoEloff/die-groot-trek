@@ -8,7 +8,7 @@
       // Exact match to 7-day table: Non-wine R1,260 + Wine/Olive tastings R430 = R1,690
       nonWineActivities: 1260,
       wineTastings: 430,
-      food: 1640,
+      food: 2800,
       transport: 365,
       funicular: 125
     },
@@ -17,7 +17,7 @@
       // Cableway 130 + Aquarium 210 + Vergelegen 20 + Sub 60 + Cape Point 115 + Penguins 45 + Harold Porter 70 + Boat 155 = 805
       nonWineActivities: 805,
       wineTastings: 430,
-      food: 1500,
+      food: 2450,
       transport: 365,
       funicular: 65
     },
@@ -26,7 +26,7 @@
       // Cableway 230 + Aquarium 210 + Vergelegen 20 + Sub 80 + Cape Point 115 + Penguins 45 + Harold Porter 30 + Boat 155 = 885
       nonWineActivities: 885,
       wineTastings: 0,
-      food: 1450,
+      food: 2450,
       transport: 365,
       funicular: 65
     },
@@ -35,7 +35,7 @@
       // Cableway 230 + Aquarium 130 + Vergelegen 20 + Sub 40 + Cape Point 57 + Penguins 30 + Harold Porter 30 + Boat 80 = 617
       nonWineActivities: 617,
       wineTastings: 0,
-      food: 1050,
+      food: 1650,
       transport: 365,
       funicular: 65
     }
