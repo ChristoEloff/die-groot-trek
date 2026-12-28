@@ -179,4 +179,36 @@
     });
     window.print();
   });
+
+  // 6. Photo Gallery Lightbox (native <dialog closedby="any"> + Safari fallback)
+  const lightbox = document.getElementById('photo-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+
+  if (lightbox && lightboxImg && lightboxCaption) {
+    document.addEventListener('click', (event) => {
+      const trigger = event.target.closest('.gallery-item');
+      if (!trigger) return;
+      const img = trigger.querySelector('img');
+      const caption = trigger.querySelector('.gallery-caption');
+      if (!img) return;
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = caption ? caption.textContent : img.alt;
+      lightbox.showModal();
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      lightbox.addEventListener('click', (event) => {
+        if (event.target !== lightbox) return;
+        const rect = lightbox.getBoundingClientRect();
+        const inside =
+          rect.top <= event.clientY &&
+          event.clientY <= rect.top + rect.height &&
+          rect.left <= event.clientX &&
+          event.clientX <= rect.left + rect.width;
+        if (!inside) lightbox.close();
+      });
+    }
+  }
 })();

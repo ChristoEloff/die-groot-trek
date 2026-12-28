@@ -587,6 +587,132 @@ body {
   border-radius: var(--radius-sm);
 }
 
+/* Day Photo Gallery */
+.day-gallery {
+  margin-block-start: 1.25rem;
+  padding-block-start: 1.15rem;
+  border-block-start: 1px dashed var(--border);
+}
+
+.day-gallery h4 {
+  margin: 0 0 0.75rem;
+  font-size: 0.88rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ocean);
+}
+
+.gallery-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.75rem;
+}
+
+.gallery-item {
+  margin: 0;
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--cream);
+  cursor: pointer;
+  padding: 0;
+  text-align: start;
+  display: block;
+  inline-size: 100%;
+  font-family: inherit;
+}
+
+.gallery-item img {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-item img {
+    transition: transform 0.25s ease;
+  }
+
+  .gallery-item:hover img,
+  .gallery-item:focus-visible img {
+    transform: scale(1.04);
+  }
+}
+
+.gallery-caption {
+  display: block;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--surface);
+}
+
+/* Native Lightbox Dialog */
+.lightbox-dialog {
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--navy-deep);
+  color: #fff;
+  max-inline-size: min(92vw, 880px);
+  max-block-size: 90vh;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.45);
+}
+
+.lightbox-dialog::backdrop {
+  background: rgb(11 31 51 / 0.76);
+  backdrop-filter: blur(4px);
+}
+
+.lightbox-figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbox-figure img {
+  display: block;
+  inline-size: 100%;
+  max-block-size: 74vh;
+  object-fit: contain;
+  background: #000;
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.1rem;
+  background: var(--navy-deep);
+}
+
+.lightbox-bar figcaption {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.lightbox-close {
+  background: rgb(255 255 255 / 0.14);
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  background: rgb(255 255 255 / 0.25);
+}
+
 /* Budget Calculator */
 .calc-shell {
   display: grid;
