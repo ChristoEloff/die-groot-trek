@@ -366,6 +366,35 @@
     }
   });
 
+  // Touch swipe support for mobile gallery viewing
+  let touchStartX = 0;
+  let touchStartY = 0;
+  const galleryStage = galleryModal.querySelector('.gallery-stage');
+  if (galleryStage) {
+    galleryStage.addEventListener(
+      'touchstart',
+      (event) => {
+        if (event.touches.length !== 1) return;
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+      },
+      { passive: true }
+    );
+    galleryStage.addEventListener(
+      'touchend',
+      (event) => {
+        if (event.changedTouches.length !== 1) return;
+        const dx = event.changedTouches[0].clientX - touchStartX;
+        const dy = event.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          activePhotoIndex += dx < 0 ? 1 : -1;
+          renderGalleryModal();
+        }
+      },
+      { passive: true }
+    );
+  }
+
   // Admin Login & URL Manager Modal
   const adminBtn = document.getElementById('admin-btn');
   const adminModal = document.getElementById('admin-modal');
